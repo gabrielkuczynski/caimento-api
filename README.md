@@ -1,6 +1,6 @@
-# FitCode — API
+# FitCode - API
 
-API REST do **FitCode**, sistema de medidas pessoais (Tema 2 da Disciplina Integradora de Desenvolvimento de Projetos — PUCRS Online).
+API REST do **FitCode**, sistema de medidas pessoais (Tema 2 da Disciplina Integradora de Desenvolvimento de Projetos - PUCRS Online).
 
 Atende o site do consumidor ([`fitcode-web`](../fitcode-web)) e os e-commerces integrados, que consultam as medidas de um cliente a partir do código FitCode.
 
@@ -13,7 +13,7 @@ Atende o site do consumidor ([`fitcode-web`](../fitcode-web)) e os e-commerces i
 
 ## Arquitetura
 
-Camadas: `routes → controllers → services → repositories (Firestore)`.
+Camadas: `routes`, `controllers`, `services` e `repositories` (Firestore).
 
 ```
 src/
@@ -53,4 +53,4 @@ x-api-key: fc_live_...
 ![Modelagem do banco](docs/modelagem-banco.png)
 
 ---
-Autor: Gabriel Tarnowski Kuczynski — Análise e Desenvolvimento de Sistemas
+Autor: Gabriel Tarnowski Kuczynski - Análise e Desenvolvimento de Sistemas
