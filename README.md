@@ -1,8 +1,8 @@
-# FitCode - API
+# Caimento - API
 
-API REST do **FitCode**, sistema de medidas pessoais (Tema 2 da Disciplina Integradora de Desenvolvimento de Projetos - PUCRS Online).
+API REST do **Caimento**, sistema de medidas pessoais (Tema 2 da Disciplina Integradora de Desenvolvimento de Projetos - PUCRS Online).
 
-Atende o site do consumidor ([`fitcode-web`](../fitcode-web)) e os e-commerces integrados, que consultam as medidas de um cliente a partir do código FitCode.
+Atende o site do consumidor ([`caimento-web`](../caimento-web)) e os e-commerces integrados, que consultam as medidas de um cliente a partir do código Caimento.
 
 ## Tecnologias
 
@@ -28,13 +28,13 @@ src/
 ## Endpoint principal para lojistas
 
 ```http
-GET /api/v1/medidas/FC-7K2M-9QXA
-x-api-key: fc_live_...
+GET /api/v1/medidas/CA-7K2M-9QXA
+x-api-key: ca_live_...
 ```
 
 ```json
 {
-  "codigo": "FC-7K2M-9QXA",
+  "codigo": "CA-7K2M-9QXA",
   "unidade": "cm",
   "medidas": { "busto": 92, "torax": 98, "cintura": 81, "quadril": 99, "coxa": 56, "calcado": 41 },
   "atualizadoEm": "2026-11-16T10:24:00Z"

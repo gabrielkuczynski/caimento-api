@@ -8,4 +8,4 @@ app.use(express.json());
 app.use("/api/v1", routes);
 
 const port = Number(process.env.PORT ?? 3333);
-app.listen(port, () => console.log(`FitCode API rodando na porta ${port}`));
+app.listen(port, () => console.log(`Caimento API rodando na porta ${port}`));
