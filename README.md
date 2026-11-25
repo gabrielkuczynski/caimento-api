@@ -101,6 +101,7 @@ x-api-key: ca_live_...
 - Chaves de API são salvas apenas como hash SHA-256; a chave completa aparece uma única vez.
 - A consulta pública devolve só as medidas, nunca nome ou e-mail.
 - Toda consulta fica registrada no histórico do consumidor.
+- `firestore.rules` bloqueia o acesso direto ao banco: só a API (Admin SDK) lê e grava.
 - A exclusão da conta apaga perfil, medidas, códigos, histórico e credencial.
 
 ## Modelagem do banco
