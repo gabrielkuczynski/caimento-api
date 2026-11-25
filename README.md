@@ -27,6 +27,7 @@ npm run dev              # http://localhost:3333  |  docs: http://localhost:3333
 | `npm run build` | compila o TypeScript para `dist/` |
 | `npm start` | executa o build (`node dist/server.js`) |
 | `npm test` | testes unitários e de integração |
+| `npm run seed` | cria um consumidor e uma loja de demonstração (somente modo local) |
 
 ### Modos de dados
 
