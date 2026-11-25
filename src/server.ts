@@ -1,11 +1,17 @@
-import express from "express";
-import cors from "cors";
-import { routes } from "./routes/index.js";
+import { existsSync } from "node:fs";
+import { lerEnv } from "./config/env.js";
+import { criarContexto } from "./config/container.js";
+import { criarApp } from "./app.js";
 
-const app = express();
-app.use(cors());
-app.use(express.json());
-app.use("/api/v1", routes);
+if (existsSync(".env")) process.loadEnvFile(".env");
 
-const port = Number(process.env.PORT ?? 3333);
-app.listen(port, () => console.log(`Caimento API rodando na porta ${port}`));
+const env = lerEnv();
+const ctx = await criarContexto(env);
+const app = criarApp(ctx);
+
+app.listen(env.port, () => {
+  const modo = ctx.auth.modo === "firebase" ? "Firebase (Auth + Firestore)" : `local (${env.dataFile})`;
+  console.log(`Caimento API rodando em http://localhost:${env.port}`);
+  console.log(`Modo de dados: ${modo}`);
+  console.log(`Documentação: http://localhost:${env.port}/api/docs`);
+});
