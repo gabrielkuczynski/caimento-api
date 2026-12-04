@@ -1,6 +1,28 @@
 import { describe, expect, it } from "vitest";
+import { createPrivateKey, generateKeyPairSync } from "node:crypto";
+import { lerEnv, normalizarChavePrivada } from "../src/config/env.js";
 import { cnpjValido, medidasSchema } from "../src/lib/validators.js";
 import { FORMATO_CODIGO, assinarJwt, gerarChaveApi, gerarCodigoAcesso, sha256, verificarJwt, hashSenha, conferirSenha } from "../src/lib/crypto.js";
+
+describe("chave privada do Firebase vinda do painel de deploy", () => {
+  const { privateKey } = generateKeyPairSync("rsa", { modulusLength: 2048 });
+  const pem = privateKey.export({ type: "pkcs8", format: "pem" }).toString();
+  const escapada = pem.replace(/\n/g, "\\n");
+  const formas = {
+    "quebras reais": pem,
+    "\\n escrito": escapada,
+    "com aspas duplas": `"${escapada}"`,
+    "com aspas simples": `'${pem}'`,
+    "com \\r\\n": pem.replace(/\n/g, "\r\n"),
+  };
+  for (const [nome, valor] of Object.entries(formas)) {
+    it(`aceita a chave ${nome}`, () => {
+      const chave = normalizarChavePrivada(valor)!;
+      expect(() => createPrivateKey(chave)).not.toThrow();
+      expect(lerEnv({ FIREBASE_PROJECT_ID: '"p"', FIREBASE_CLIENT_EMAIL: "e", FIREBASE_PRIVATE_KEY: valor }).firebase?.projectId).toBe("p");
+    });
+  }
+});
 
 describe("código de acesso (US09)", () => {
   it("segue o formato CA-XXXX-XXXX sem caracteres ambíguos", () => {
